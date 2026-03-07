@@ -1,4 +1,10 @@
 import { parseArgs } from "node:util";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const pkg = JSON.parse(readFileSync(join(__dirname, "..", "package.json"), "utf-8"));
 
 export interface Config {
   apiKey: string;
@@ -23,7 +29,7 @@ export function loadConfig(): Config {
   });
 
   if (values.version) {
-    process.stderr.write("openrouter-image-mcp v0.1.0\n");
+    process.stderr.write(`openrouter-image-mcp v${pkg.version}\n`);
     process.exit(0);
   }
 

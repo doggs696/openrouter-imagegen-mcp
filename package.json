@@ -32,6 +32,15 @@
   "engines": {
     "node": ">=18"
   },
+  "author": "jtxmp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jtxmp/openrouter-image-mcp.git"
+  },
+  "homepage": "https://github.com/jtxmp/openrouter-image-mcp",
+  "bugs": {
+    "url": "https://github.com/jtxmp/openrouter-image-mcp/issues"
+  },
   "license": "MIT",
   "packageManager": "pnpm@10.17.1",
   "dependencies": {
