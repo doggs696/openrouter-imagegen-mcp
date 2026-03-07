@@ -219,3 +219,7 @@ pnpm dev            # watch mode
 ## License
 
 MIT
+
+---
+
+Made with <3 at Bitcoin.com
