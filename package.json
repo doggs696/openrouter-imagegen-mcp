@@ -1,7 +1,7 @@
 {
   "name": "openrouter-image-mcp",
   "version": "0.1.0",
-  "description": "MCP server for image generation via OpenRouter — supports quality presets, image editing, batch operations, and 12+ models",
+  "description": "MCP server for image generation via OpenRouter — supports quality presets, image editing, batch operations, and multiple models",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
@@ -26,7 +26,6 @@
     "image-generation",
     "ai",
     "gemini",
-    "flux",
     "gpt-5"
   ],
   "engines": {
