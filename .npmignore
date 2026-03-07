@@ -1,0 +1,9 @@
+src/
+tests/
+.docs/
+.gitignore
+tsconfig.json
+vitest.config.ts
+pnpm-lock.yaml
+node_modules/
+.env
