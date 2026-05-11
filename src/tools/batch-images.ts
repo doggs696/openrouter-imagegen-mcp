@@ -10,7 +10,7 @@ import { extractImages } from "../image/extract.js";
 import { toMcpImageBlocks, textBlock, type McpContentBlock } from "../image/format.js";
 import { Semaphore } from "../utils/concurrency.js";
 import { withErrorHandler } from "./error-handler.js";
-import { QUALITY_MAP } from "./quality-map.js";
+import { resolveModelId } from "./resolve-model-id.js";
 import { STYLE_NAMES, applyStyle } from "../style/presets.js";
 import { resolveOutputPath } from "../utils/naming.js";
 import type { ChatCompletionRequest, ContentPart, ImageUrlPart } from "../types.js";
@@ -161,7 +161,7 @@ async function runTask(
   try {
     const resolvedPath = resolveOutputPath(task.output_path, task.prompt);
     const styledPrompt = applyStyle(task.prompt, task.style);
-    const modelId = task.model ?? (task.quality ? QUALITY_MAP[task.quality] : null) ?? defaultModel;
+    const modelId = resolveModelId(task.model, task.quality, defaultModel);
     const modelInfo = await validateModel(modelId, registry);
 
     let contentParts: string | ContentPart[];

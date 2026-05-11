@@ -10,7 +10,7 @@ import { toMcpImageBlocks, textBlock, type McpContentBlock } from "../image/form
 import { ImageExtractionError } from "../utils/errors.js";
 import { Semaphore } from "../utils/concurrency.js";
 import { withErrorHandler } from "./error-handler.js";
-import { QUALITY_MAP } from "./quality-map.js";
+import { resolveModelId } from "./resolve-model-id.js";
 import { STYLE_NAMES, applyStyle } from "../style/presets.js";
 import { resolveOutputPath } from "../utils/naming.js";
 import type { ChatCompletionRequest, ImageConfig } from "../types.js";
@@ -36,8 +36,7 @@ export function registerGenerateImage(
       quality: z
         .enum(["fast", "balanced", "quality"])
         .optional()
-        .default("balanced")
-        .describe("Quality preset: fast (cheap/quick), balanced (default), quality (best output)"),
+        .describe("Quality preset: fast, balanced, or quality. If omitted, uses the configured default model."),
       model: z
         .string()
         .optional()
@@ -69,7 +68,7 @@ export function registerGenerateImage(
       withErrorHandler(async () => {
         const resolvedPath = resolveOutputPath(output_path, prompt);
         const styledPrompt = applyStyle(prompt, style);
-        const modelId = model ?? QUALITY_MAP[quality ?? "balanced"] ?? defaultModel;
+        const modelId = resolveModelId(model, quality, defaultModel);
         const modelInfo = await validateModel(modelId, registry);
 
         const hasImageConfig = !!(aspect_ratio || image_size);

@@ -77,8 +77,10 @@ Skip the model IDs. Just say "fast", "balanced", or "quality":
 | Preset | Model | When to use |
 |--------|-------|-------------|
 | `fast` | Gemini 2.5 Flash | Drafts, iteration, keeping costs low |
-| `balanced` | Gemini 3 Pro | Day-to-day use (default) |
+| `balanced` | Gemini 3 Pro | Day-to-day use |
 | `quality` | GPT-5 Image | Final deliverables, max fidelity |
+
+When no preset or model is specified, all tools (`generate_image`, `edit_image`, `batch_images`) use the configured default model — see `OPENROUTER_IMG_DEFAULT_MODEL` in [Headless Configuration](#headless-configuration).
 
 Or pass any [OpenRouter model ID](https://openrouter.ai/models?modality=image) directly:
 
@@ -124,6 +126,8 @@ Supported output: `1:1`, `2:3`, `3:2`, `16:9`, `9:16`, `4:3`, `3:4` aspect ratio
 | `--batch-concurrency` | `OPENROUTER_IMG_BATCH_CONCURRENCY` | `3` |
 | `--cache-ttl` | `OPENROUTER_IMG_CACHE_TTL` | `300000` (5 min) |
 | `--log-level` | `OPENROUTER_IMG_LOG_LEVEL` | `warn` |
+
+`--default-model` applies to all image tools when `model` and `quality` are both omitted. Model ID priority: explicit `model` arg > explicit `quality` preset > `--default-model` / `OPENROUTER_IMG_DEFAULT_MODEL`.
 
 ## Security
 
